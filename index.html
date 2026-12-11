@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Yago Henrique Pereira | Engenheiro de Desenvolvimento de Software</title>
+<title>Yago Henrique Pereira | Software Development Engineer</title>
 <style>
   /* 
-    Paleta baseada no VS Code Dark+ 
-    (Fundo escuro, textos claros, azul para títulos, verde para datas, laranja para links)
+    VS Code Dark+ inspired palette 
+    (Dark background, light text, blue headings, green dates, orange links)
   */
   :root {
     --bg-body: #121212;
@@ -17,10 +17,10 @@
     --text-muted: #9d9d9d;
     --border: #333333;
     
-    --color-heading: #569cd6;  /* Azul */
-    --color-accent: #ce9178;   /* Laranja */
-    --color-meta: #6a9955;     /* Verde */
-    --color-highlight: #dcdcaa; /* Amarelo */
+    --color-heading: #569cd6;  /* Blue */
+    --color-accent: #ce9178;   /* Orange */
+    --color-meta: #6a9955;     /* Green */
+    --color-highlight: #dcdcaa; /* Yellow */
 
     --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     --font-mono: Consolas, "Courier New", monospace;
@@ -50,7 +50,7 @@
     overflow: hidden;
   }
 
-  /* --- Sidebar Esquerda --- */
+  /* --- Left Sidebar --- */
   .sidebar {
     width: 340px;
     background-color: var(--bg-sidebar);
@@ -86,19 +86,24 @@
   }
   .contact-info a:hover { text-decoration: underline; }
 
+  .download-group {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+  }
+
   .btn-download {
+    flex: 1;
     display: inline-block;
-    width: 100%;
     text-align: center;
     background-color: transparent;
     color: var(--color-accent);
     border: 1px solid var(--color-accent);
-    padding: 10px;
+    padding: 8px 6px;
     text-decoration: none;
     font-family: var(--font-mono);
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     font-weight: bold;
-    margin-top: 15px;
     transition: all 0.2s;
     cursor: pointer;
   }
@@ -106,6 +111,7 @@
   .btn-download:hover {
     background-color: var(--color-accent);
     color: var(--bg-paper);
+    text-decoration: none;
   }
 
   .skills-section, .languages-section, .education-section {
@@ -155,7 +161,7 @@
     color: var(--text-muted);
   }
 
-  /* --- Conteúdo Principal (Direita) --- */
+  /* --- Main Content (Right) --- */
   .main-content {
     flex: 1;
     padding: 50px;
@@ -202,7 +208,7 @@
     color: var(--text-main);
   }
 
-  /* Experiência */
+  /* Experience */
   .experience-item {
     margin-bottom: 30px;
   }
@@ -257,7 +263,7 @@
     color: var(--text-main);
   }
 
-  /* Projetos e Cursos */
+  /* Projects and Certifications */
   .project-item, .cert-item {
     margin-bottom: 25px;
   }
@@ -307,7 +313,7 @@
     color: var(--color-meta);
   }
 
-  /* Responsividade */
+  /* Responsiveness */
   @media (max-width: 950px) {
     .resume {
       flex-direction: column;
@@ -329,24 +335,27 @@
 
 <div class="resume">
   
-  <!-- SIDEBAR (Esquerda) -->
+  <!-- SIDEBAR (Left) -->
   <aside class="sidebar">
     
     <div class="contact-info">
-      <h3>Contato</h3>
+      <h3>Contact</h3>
       <p>LinkedIn:<br>
-        <a href="https://www.linkedin.com/in/yago-henrique-pereira-5328789a/" target="_blank">linkedin.com/in/yago-henrique-pereira</a>
+        <a href="https://www.linkedin.com/in/yagohp" target="_blank">linkedin.com/in/yagohp</a>
       </p>
-      <p>Localização:<br>São Paulo / SP (Remoto)</p>
+      <p>Location:<br>São Paulo, SP, Brazil (Remote)</p>
       
-      <a href="seu-curriculo.pdf" download class="btn-download">[ BAIXAR CURRÍCULO PDF ]</a>
+      <div class="download-group">
+        <a href="https://raw.githubusercontent.com/yagohp/yagohp/main/Yago-Henrique-Pereira-Senior-NET-Developer.pdf" target="_blank" rel="noopener noreferrer" download class="btn-download">[ PDF EN ]</a>
+        <a href="https://raw.githubusercontent.com/yagohp/yagohp/main/Yago-Henrique-Pereira-Desenvolvedor-NET-Senior.pdf" target="_blank" rel="noopener noreferrer" download class="btn-download">[ PDF PT ]</a>
+      </div>
     </div>
 
     <div class="skills-section">
-      <h3>Competências Técnicas</h3>
+      <h3>Technical Skills</h3>
       
       <div class="skill-group">
-        <h4>Linguagens & Plataformas</h4>
+        <h4>Languages &amp; Platforms</h4>
         <ul class="skill-list">
           <li>C# / .NET</li>
           <li>ASP.NET Core</li>
@@ -355,23 +364,24 @@
           <li>Python / Django</li>
           <li>Java / Kotlin</li>
           <li>PHP / Laravel</li>
+          <li>PowerShell / Bash</li>
         </ul>
       </div>
 
       <div class="skill-group">
-        <h4>Arquitetura & Design de Software</h4>
+        <h4>Software Architecture &amp; Design</h4>
         <ul class="skill-list">
-          <li>APIs RESTful</li>
-          <li>Microsserviços</li>
+          <li>RESTful APIs</li>
+          <li>Microservices</li>
           <li>Domain-Driven Design (DDD)</li>
-          <li>Arquitetura Hexagonal</li>
+          <li>Hexagonal Architecture</li>
           <li>RabbitMQ</li>
-          <li>UML & MER</li>
+          <li>UML &amp; ERD</li>
         </ul>
       </div>
 
       <div class="skill-group">
-        <h4>DevOps & Cloud</h4>
+        <h4>DevOps &amp; Cloud</h4>
         <ul class="skill-list">
           <li>AWS</li>
           <li>Terraform</li>
@@ -379,18 +389,23 @@
           <li>Kubernetes</li>
           <li>Azure DevOps</li>
           <li>Jenkins</li>
+          <li>GitHub Actions</li>
           <li>RunDeck</li>
           <li>CI/CD</li>
+          <li>Chef</li>
+          <li>Windows Server</li>
+          <li>Linux</li>
         </ul>
       </div>
 
       <div class="skill-group">
-        <h4>Infra & Bancos de Dados</h4>
+        <h4>Databases</h4>
         <ul class="skill-list">
-          <li>Windows Server</li>
-          <li>Linux</li>
-          <li>ElasticSearch</li>
+          <li>Elasticsearch</li>
+          <li>DynamoDB</li>
+          <li>Redis/Cache</li>
           <li>SQL Server</li>
+          <li>SQLite</li>
           <li>PostgreSQL</li>
           <li>MariaDB / MySQL</li>
           <li>MongoDB</li>
@@ -398,10 +413,9 @@
       </div>
 
       <div class="skill-group">
-        <h4>Scripts & Ferramentas</h4>
+        <h4>Scripting &amp; Tools</h4>
         <ul class="skill-list">
-          <li>PowerShell / Bash</li>
-          <li>GitHub Actions</li>
+          <li>Cursor</li>
           <li>SonarQube</li>
           <li>Git</li>
         </ul>
@@ -409,149 +423,149 @@
     </div>
 
     <div class="languages-section">
-      <h3>Idiomas</h3>
+      <h3>Languages</h3>
       <div class="skill-list" style="list-style: none;">
-        <li>Português: Nativo</li>
-        <li>Inglês: Fluente</li>
+        <li>Portuguese: Native</li>
+        <li>English: Fluent</li>
       </div>
     </div>
 
     <div class="education-section">
-      <h3>Formação Acadêmica</h3>
+      <h3>Education</h3>
       
       <div class="edu-item">
-        <h4>Universidade Estadual de Maringá (UEM)</h4>
-        <div class="degree">Doutorado em Ciência da Computação</div>
-        <p>Mineração de Processos e Cibersegurança<br>Jul 2024 - Atual</p>
+        <h4>State University of Maringá (UEM)</h4>
+        <div class="degree">Ph.D. Candidate in Computer Science</div>
+        <p>Process Mining and Cybersecurity<br>Jul 2024 – Present</p>
       </div>
 
       <div class="edu-item">
         <h4>Universidade Cruzeiro do Sul</h4>
-        <div class="degree">Pós-graduação em Computação Forense</div>
-        <p>EAD<br>Dez 2022 - 2023</p>
+        <div class="degree">Postgraduate Specialization in Digital Forensics</div>
+        <p>Distance Learning<br>Dec 2022 – 2023</p>
       </div>
       
       <div class="edu-item">
-        <h4>Universidade Estadual de Londrina (UEL)</h4>
-        <div class="degree">Mestrado em Ciência da Computação</div>
-        <p>Geração Procedural de Conteúdo, Gamificação e Processamento de Imagem<br>Jul 2017 - 2019</p>
+        <h4>State University of Londrina (UEL)</h4>
+        <div class="degree">M.Sc. in Computer Science</div>
+        <p>Procedural Content Generation, Gamification, and Image Processing<br>Jul 2017 – 2019</p>
       </div>
       
       <div class="edu-item">
         <h4>FATEC Ourinhos</h4>
-        <div class="degree">Tecnólogo em Jogos Digitais</div>
-        <p>Algoritmos Pathfinding<br>Jul 2012 - 2016</p>
+        <div class="degree">B.Tech. in Digital Game Technologies</div>
+        <p>Pathfinding Algorithms<br>Jul 2012 – 2016</p>
       </div>
     </div>
 
   </aside>
 
-  <!-- CONTEÚDO PRINCIPAL (Direita) -->
+  <!-- MAIN CONTENT (Right) -->
   <main class="main-content">
     
     <header class="header">
       <h1>Yago Henrique Pereira</h1>
-      <h2>Engenheiro de Desenvolvimento de Software | Desenvolvedor .NET / DevOps</h2>
+      <h2>Software Development Engineer | .NET Developer / DevOps</h2>
     </header>
 
     <section>
-      <h3 class="section-title">Resumo Profissional</h3>
+      <h3 class="section-title">Professional Summary</h3>
       <p class="about-text">
-        Desenvolvedor <strong>.NET</strong> com mais de 10 anos de experiência construindo <strong>APIs RESTful com C#/.NET e Node.js</strong>. Ao longo da carreira, adquiri prática com arquiteturas <strong>cliente/servidor</strong> e <strong>microsserviços</strong>, aplicando também padrões como como <strong>Arquitetura Hexagonal</strong> e <strong>Domain-Driven Design (DDD)</strong>. Atualmente atuo como Engenheiro de Desenvolvimento de Software focado na entrega de soluções escaláveis, automação de infraestrutura e alta disponibilidade, utilizando <strong>serviços AWS</strong> e <strong>pipelines CI/CD</strong>.
+        <strong>.NET</strong> Software Development Engineer with over 10 years of experience building <strong>RESTful APIs</strong> using <strong>C#/.NET</strong>, <strong>Node.js</strong>, <strong>PHP</strong>, and <strong>Python</strong>, applying client/server and <strong>microservices</strong> architectures alongside patterns such as <strong>Hexagonal Architecture</strong> and <strong>Domain-Driven Design (DDD)</strong>, focused on delivering scalable, high-availability solutions. Experienced in working with <strong>relational databases</strong>, backup management, <strong>high-throughput log ingestion pipelines</strong>, system monitoring, <strong>infrastructure automation</strong>, and <strong>CI/CD</strong> processes. Recent hands-on experience with the <strong>Elasticsearch Stack</strong> for storing and indexing large data volumes; build pipelines for testing and verification using <strong>Jenkins</strong>, <strong>Azure DevOps</strong>, and <strong>GitHub Actions</strong>; infrastructure services, <strong>Docker</strong>, <strong>Chef</strong>, <strong>RunDeck</strong> (<strong>PowerShell</strong> and <strong>Bash</strong>), <strong>AWS</strong>, and <strong>IaC</strong> with <strong>Terraform</strong>.
       </p>
     </section>
 
     <section>
-      <h3 class="section-title">Experiência Profissional</h3>
+      <h3 class="section-title">Professional Experience</h3>
       
-      <!-- JOB 1 (Presente) -->
+      <!-- JOB 1 (Present) -->
       <div class="experience-item">
-        <div class="job-title">Engenheiro de Desenvolvimento de Software – Desenvolvedor .NET / DevOps</div>
+        <div class="job-title">Software Development Engineer – .NET Developer / DevOps</div>
         <div class="job-meta">
           <span class="company">CSG International</span>
-          <span class="date">Abr 2024 – Atual | Londrina/PR</span>
+          <span class="date">Apr 2024 – Dec 2026 | Londrina, PR, Brazil</span>
         </div>
         <ul class="job-desc">
-          <li>Desenvolve e mantém <strong>APIs RESTful em C# / .NET</strong>, integrando <strong>serviços AWS</strong> e utilizando <strong>RabbitMQ</strong> para gerenciamento de filas de processamento, contribuindo para alta disponibilidade e escalabilidade.</li>
-          <li>Fornece manutenção a um <strong>pipeline de ingestão de logs de grande fluxo</strong>, processando milhões de eventos diários utilizando armazenamento em nuvem AWS e o <strong>ElasticSearch</strong>.</li>
-          <li>Provisiona e mantém ambientes com deploys automatizados via <strong>Azure DevOps</strong>, <strong>Jenkins</strong> e <strong>RunDeck</strong>.</li>
-          <li>Administra servidores <strong>Windows Server</strong> e <strong>Linux</strong>, automatizando rotinas com scripts <strong>PowerShell</strong> e <strong>Bash</strong>.</li>
-          <li>Mantém <strong>pipelines de deployment CI/CD</strong>.</li>
-          <li>Desenvolve interfaces com <strong>TypeScript</strong>, integrando front-end à <strong>APIs .NET</strong> interna.</li>
-          <li>Atua com comunicação diária em inglês junto a equipes internacionais para alinhamento técnico e resolução de problemas.</li>
+          <li>Develop and maintain <strong>RESTful APIs in C# / .NET</strong>, integrating <strong>AWS services</strong> and utilizing <strong>RabbitMQ</strong> for message queue processing, ensuring high availability and scalability.</li>
+          <li>Maintain a <strong>high-throughput log ingestion pipeline</strong>, processing millions of daily events using AWS cloud storage and <strong>Elasticsearch</strong>.</li>
+          <li>Provision and maintain environments with automated deployments via <strong>Azure DevOps</strong>, <strong>Jenkins</strong>, and <strong>RunDeck</strong>.</li>
+          <li>Administer <strong>Windows Server</strong> and <strong>Linux</strong> servers, automating operational routines with <strong>PowerShell</strong> and <strong>Bash</strong> scripts.</li>
+          <li>Maintain <strong>CI/CD deployment pipelines</strong>.</li>
+          <li>Develop user interfaces with <strong>TypeScript</strong>, integrating front-end applications with internal <strong>.NET APIs</strong>.</li>
+          <li>Collaborate daily in English with international teams for technical alignment and troubleshooting.</li>
         </ul>
       </div>
 
-      <!-- JOB 2 (Passado) -->
+      <!-- JOB 2 (Past) -->
       <div class="experience-item">
-        <div class="job-title">Analista de Sistemas Sênior – Desenvolvedor .NET</div>
+        <div class="job-title">Senior Systems Analyst – .NET Developer</div>
         <div class="job-meta">
-          <span class="company">Instituto SENAI de Tecnologia - Sistema FIEP</span>
-          <span class="date">Ago 2022 – Jan 2024 | Londrina/PR</span>
+          <span class="company">SENAI Institute of Technology - Sistema FIEP</span>
+          <span class="date">Aug 2022 – Jan 2024 | Londrina, PR, Brazil</span>
         </div>
         <ul class="job-desc">
-          <li>Desenvolveu <strong>APIs e aplicações em C# / .NET</strong> e <strong>NodeJS</strong>, atuando na arquitetura de software e banco de dados com UML e MER.</li>
-          <li>Manutenção de ambientes <strong>Kubernetes</strong> com <strong>pipelines CI/CD</strong>, utilizando <strong>Docker</strong>.</li>
-          <li>Implementou automação de deploy com scripts <strong>Bash</strong> para provisionamento e manutenção de ambientes.</li>
-          <li>Elaborou requisitos e regras de negócio para soluções corporativas em <strong>.NET</strong>.</li>
+          <li>Developed <strong>APIs and applications in C# / .NET</strong> and <strong>Node.js</strong>, contributing to software and database architecture using UML and ERD.</li>
+          <li>Maintained <strong>Kubernetes</strong> environments with <strong>CI/CD pipelines</strong> utilizing <strong>Docker</strong>.</li>
+          <li>Implemented deployment automation with <strong>Bash</strong> scripts for environment provisioning and maintenance.</li>
+          <li>Defined technical requirements and business rules for enterprise <strong>.NET</strong> solutions.</li>
         </ul>
       </div>
 
-      <!-- JOB 3 (Passado) -->
+      <!-- JOB 3 (Past) -->
       <div class="experience-item">
-        <div class="job-title">Analista de Sistemas Pleno – Desenvolvedor .NET</div>
+        <div class="job-title">Systems Analyst II – .NET Developer</div>
         <div class="job-meta">
-          <span class="company">Instituto SENAI de Tecnologia - Sistema FIEP</span>
-          <span class="date">Out 2019 – Ago 2022 | Londrina/PR</span>
+          <span class="company">SENAI Institute of Technology - Sistema FIEP</span>
+          <span class="date">Oct 2019 – Aug 2022 | Londrina, PR, Brazil</span>
         </div>
         <ul class="job-desc">
-          <li>Desenvolveu e manteve <strong>APIs em C# / .NET</strong> e <strong>NodeJS</strong>, aplicações Android e soluções de AR/VR.</li>
-          <li>Administrou bancos <strong>MariaDB</strong>, <strong>PostgreSQL</strong> e <strong>MongoDB</strong>, garantindo performance e integridade dos dados consumidos pelas <strong>APIs</strong>.</li>
-          <li>Implementou automação de deploy e provisionamento com scripts <strong>PowerShell</strong> e <strong>Bash</strong>.</li>
+          <li>Developed and maintained <strong>APIs in C# / .NET</strong> and <strong>Node.js</strong>, Android applications, and AR/VR solutions.</li>
+          <li>Administered <strong>MariaDB</strong>, <strong>PostgreSQL</strong>, and <strong>MongoDB</strong> databases, ensuring high query performance and data integrity for <strong>API</strong> consumption.</li>
+          <li>Implemented deployment and provisioning automation using <strong>PowerShell</strong> and <strong>Bash</strong> scripts.</li>
         </ul>
       </div>
 
-      <!-- JOB 4 (Passado) -->
+      <!-- JOB 4 (Past) -->
       <div class="experience-item">
-        <div class="job-title">Desenvolvedor Android</div>
+        <div class="job-title">Android Developer</div>
         <div class="job-meta">
           <span class="company">TIMO GF Web and Mobile Solutions</span>
-          <span class="date">Out 2018 – Out 2019 | Londrina/PR</span>
+          <span class="date">Oct 2018 – Oct 2019 | Londrina, PR, Brazil</span>
         </div>
         <ul class="job-desc">
-          <li>Desenvolveu aplicações <strong>Android</strong> nativas com <strong>Java </strong>e <strong>Kotlin</strong>.</li>
-          <li>Desenvolveu <strong>APIs em Node.js</strong> e <strong>PHP</strong> para integração com aplicações móveis.</li>
+          <li>Developed native <strong>Android</strong> applications using <strong>Java</strong> and <strong>Kotlin</strong>.</li>
+          <li>Built <strong>APIs in Node.js</strong> and <strong>PHP</strong> for mobile application integration.</li>
         </ul>
       </div>
 
-      <!-- JOB 5 (Passado) -->
+      <!-- JOB 5 (Past) -->
       <div class="experience-item">
-        <div class="job-title">Desenvolvedor Web</div>
+        <div class="job-title">Web Developer</div>
         <div class="job-meta">
           <span class="company">W3P Digital Agency</span>
-          <span class="date">Out 2012 – Mai 2013 | Santa Cruz do Rio Pardo/SP</span>
+          <span class="date">Oct 2012 – May 2013 | Santa Cruz do Rio Pardo, SP, Brazil</span>
         </div>
         <ul class="job-desc">
-          <li>Desenvolvimento de websites com <strong>PHP</strong> e <strong>MySQL</strong>.</li>
+          <li>Developed dynamic websites using <strong>PHP</strong> and <strong>MySQL</strong>.</li>
         </ul>
       </div>
 
-      <!-- JOB 6 (Passado) -->
+      <!-- JOB 6 (Past) -->
       <div class="experience-item">
-        <div class="job-title">Desenvolvedor Web</div>
+        <div class="job-title">Web Developer</div>
         <div class="job-meta">
           <span class="company">GV8 Sites e Sistemas</span>
-          <span class="date">Jun 2011 – Out 2012 | Santa Cruz do Rio Pardo/SP</span>
+          <span class="date">Jun 2011 – Oct 2012 | Santa Cruz do Rio Pardo, SP, Brazil</span>
         </div>
         <ul class="job-desc">
-          <li>Desenvolvimento de websites, lojas virtuais e leilões online com <strong>PHP</strong> e <strong>MySQL</strong>.</li>
+          <li>Developed websites, e-commerce platforms, and online auction systems using <strong>PHP</strong> and <strong>MySQL</strong>.</li>
         </ul>
       </div>
 
     </section>
 
     <section>
-      <h3 class="section-title">Certificações e Cursos</h3>
+      <h3 class="section-title">Certifications &amp; Courses</h3>
       
       <div class="cert-item">
         <div class="project-header">
@@ -572,7 +586,7 @@
       <div class="cert-item">
         <div class="project-header">
           <span class="project-name">Predictive Analysis with Python</span>
-          <span class="date">Out 2020</span>
+          <span class="date">Oct 2020</span>
         </div>
         <p class="project-desc">Elaborata Informática</p>
       </div>
@@ -580,7 +594,7 @@
     </section>
 
     <section>
-      <h3 class="section-title">Projetos em Destaque</h3>
+      <h3 class="section-title">Featured Projects</h3>
       
       <div class="project-item">
         <div class="project-header">
@@ -588,13 +602,13 @@
           <a href="https://github.com/yagohp/portfolio-dotnet-api" target="_blank" class="project-link">github.com/yagohp/portfolio-dotnet-api</a>
         </div>
         <p class="project-desc">
-          <strong>Objetivo:</strong> Entregar o produto principal — uma API segura para gestão de usuários e autenticação, estruturada utilizando <strong>Arquitetura Hexagonal</strong> e <strong>Domain-Driven Design (DDD)</strong>.<br>
-          <strong>Funcionalidades:</strong> Registro, login, tokens de acesso/refresh, 2FA, proteção contra lockout, persistência no DynamoDB e execução em contêiner.
+          <strong>Objective:</strong> Deliver the core product — a secure API for user management and authentication, structured using <strong>Hexagonal Architecture</strong> and <strong>Domain-Driven Design (DDD)</strong>.<br>
+          <strong>Features:</strong> Registration, login, access/refresh tokens, 2FA, account lockout protection, DynamoDB persistence, and containerized execution.
         </p>
         
         <div class="pipeline-details">
-          <p><strong>GitHub Actions CI:</strong> Compila a solução, executa testes unitários com cobertura, integra com o SonarQube Cloud, publica um artefato versionado e um Release, e aciona o Jenkins via webhook.</p>
-          <p><strong>Jenkins:</strong> Recebe o webhook do GitHub Actions e executa os testes de integração da API contra o commit compilado.</p>
+          <p><strong>GitHub Actions CI:</strong> Builds the solution, runs unit tests with code coverage, integrates with SonarQube Cloud, publishes a versioned artifact and GitHub Release, and triggers Jenkins via webhook.</p>
+          <p><strong>Jenkins:</strong> Receives the webhook from GitHub Actions and executes API integration tests against the compiled commit.</p>
         </div>
       </div>
     </section>

@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Yago Henrique Pereira | Engenheiro de Desenvolvimento de Software</title>
+<style>
+  /* 
+    Paleta baseada no VS Code Dark+ 
+    (Fundo escuro, textos claros, azul para títulos, verde para datas, laranja para links)
+  */
+  :root {
+    --bg-body: #121212;
+    --bg-paper: #1e1e1e;
+    --bg-sidebar: #252526;
+    --text-main: #d4d4d4;
+    --text-muted: #9d9d9d;
+    --border: #333333;
+    
+    --color-heading: #569cd6;  /* Azul */
+    --color-accent: #ce9178;   /* Laranja */
+    --color-meta: #6a9955;     /* Verde */
+    --color-highlight: #dcdcaa; /* Amarelo */
+
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: Consolas, "Courier New", monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    font-size: 15px;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  .resume {
+    background-color: var(--bg-paper);
+    width: 100%;
+    max-width: 1100px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    display: flex;
+    overflow: hidden;
+  }
+
+  /* --- Sidebar Esquerda --- */
+  .sidebar {
+    width: 340px;
+    background-color: var(--bg-sidebar);
+    padding: 40px 30px;
+    border-right: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .sidebar h3 {
+    color: var(--color-heading);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .contact-info {
+    margin-bottom: 35px;
+  }
+
+  .contact-info p {
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    word-break: break-all;
+  }
+
+  .contact-info a {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+  .contact-info a:hover { text-decoration: underline; }
+
+  .download-group {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+  }
+
+  .btn-download {
+    flex: 1;
+    display: inline-block;
+    text-align: center;
+    background-color: transparent;
+    color: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    padding: 8px 6px;
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: bold;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-download:hover {
+    background-color: var(--color-accent);
+    color: var(--bg-paper);
+    text-decoration: none;
+  }
+
+  .skills-section, .languages-section, .education-section {
+    margin-bottom: 35px;
+  }
+
+  .skill-group {
+    margin-bottom: 15px;
+  }
+
+  .skill-group h4 {
+    font-size: 0.85rem;
+    color: var(--text-main);
+    margin-bottom: 5px;
+  }
+
+  .skill-list {
+    list-style: none;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .skill-list li {
+    margin-bottom: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+  }
+
+  .edu-item {
+    margin-bottom: 15px;
+  }
+
+  .edu-item h4 {
+    font-size: 0.9rem;
+    color: var(--text-main);
+    margin-bottom: 2px;
+  }
+
+  .edu-item .degree {
+    font-size: 0.8rem;
+    color: var(--color-heading);
+    margin-bottom: 4px;
+  }
+  
+  .edu-item p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* --- Conteúdo Principal (Direita) --- */
+  .main-content {
+    flex: 1;
+    padding: 50px;
+    overflow-y: auto;
+  }
+
+  .header {
+    margin-bottom: 40px;
+  }
+
+  .header h1 {
+    font-size: 2.2rem;
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin-bottom: 5px;
+  }
+
+  .header h2 {
+    font-size: 1.2rem;
+    color: var(--color-heading);
+    font-weight: 400;
+    font-family: var(--font-mono);
+  }
+
+  .section-title {
+    font-size: 1.1rem;
+    color: var(--color-heading);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about-text {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    text-align: justify;
+  }
+
+  .about-text strong {
+    color: var(--text-main);
+  }
+
+  /* Experiência */
+  .experience-item {
+    margin-bottom: 30px;
+  }
+
+  .job-title {
+    font-size: 1.1rem;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .job-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+    margin-top: 2px;
+  }
+
+  .company {
+    color: var(--color-heading);
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .date {
+    color: var(--color-meta);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+  }
+
+  .job-desc {
+    list-style-type: none;
+  }
+
+  .job-desc li {
+    position: relative;
+    padding-left: 15px;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+
+  .job-desc li::before {
+    content: "-";
+    position: absolute;
+    left: 0;
+    color: var(--color-heading);
+    font-weight: bold;
+  }
+
+  .job-desc li strong {
+    color: var(--text-main);
+  }
+
+  /* Projetos e Cursos */
+  .project-item, .cert-item {
+    margin-bottom: 25px;
+  }
+
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 5px;
+  }
+
+  .project-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .project-link {
+    font-size: 0.85rem;
+    color: var(--color-accent);
+    text-decoration: none;
+    font-family: var(--font-mono);
+  }
+  
+  .project-link:hover { text-decoration: underline; }
+
+  .project-desc {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .pipeline-details {
+    background-color: var(--bg-sidebar);
+    border-left: 2px solid var(--color-meta);
+    padding: 10px 15px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-top: 10px;
+  }
+
+  .pipeline-details p {
+    margin-bottom: 5px;
+  }
+
+  .pipeline-details strong {
+    color: var(--color-meta);
+  }
+
+  /* Responsividade */
+  @media (max-width: 950px) {
+    .resume {
+      flex-direction: column;
+    }
+    .sidebar {
+      width: 100%;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+    }
+    .main-content {
+      padding: 30px;
+    }
+    .header h1 { font-size: 1.8rem; }
+    .job-meta, .project-header { flex-direction: column; align-items: flex-start; gap: 2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="resume">
+  
+  <!-- SIDEBAR (Esquerda) -->
+  <aside class="sidebar">
+    
+    <div class="contact-info">
+      <h3>Contato</h3>
+      <p>LinkedIn:<br>
+        <a href="https://www.linkedin.com/in/yagohp" target="_blank">linkedin.com/in/yagohp</a>
+      </p>
+      <p>Localização:<br>São Paulo / SP (Remoto)</p>
+      
+      <div class="download-group">
+        <a href="https://raw.githubusercontent.com/yagohp/yagohp/main/Yago-Henrique-Pereira-Desenvolvedor-NET-Senior.pdf" target="_blank" rel="noopener noreferrer" download class="btn-download">[ PDF PT ]</a>
+        <a href="https://raw.githubusercontent.com/yagohp/yagohp/main/Yago-Henrique-Pereira-Senior-NET-Developer.pdf" target="_blank" rel="noopener noreferrer" download class="btn-download">[ PDF EN ]</a>
+      </div>
+    </div>
+
+    <div class="skills-section">
+      <h3>Competências Técnicas</h3>
+      
+      <div class="skill-group">
+        <h4>Linguagens & Plataformas</h4>
+        <ul class="skill-list">
+          <li>C# / .NET</li>
+          <li>ASP.NET Core</li>
+          <li>Node.js</li>
+          <li>TypeScript</li>
+          <li>Python / Django</li>
+          <li>Java / Kotlin</li>
+          <li>PHP / Laravel</li>
+        </ul>
+      </div>
+
+      <div class="skill-group">
+        <h4>Arquitetura & Design de Software</h4>
+        <ul class="skill-list">
+          <li>APIs RESTful</li>
+          <li>Microsserviços</li>
+          <li>Domain-Driven Design (DDD)</li>
+          <li>Arquitetura Hexagonal</li>
+          <li>RabbitMQ</li>
+          <li>UML & MER</li>
+        </ul>
+      </div>
+
+      <div class="skill-group">
+        <h4>DevOps & Cloud</h4>
+        <ul class="skill-list">
+          <li>AWS</li>
+          <li>Terraform</li>
+          <li>Docker</li>
+          <li>Kubernetes</li>
+          <li>Azure DevOps</li>
+          <li>Jenkins</li>
+          <li>RunDeck</li>
+          <li>CI/CD</li>
+        </ul>
+      </div>
+
+      <div class="skill-group">
+        <h4>Infra & Bancos de Dados</h4>
+        <ul class="skill-list">
+          <li>Windows Server</li>
+          <li>Linux</li>
+          <li>ElasticSearch</li>
+          <li>SQL Server</li>
+          <li>PostgreSQL</li>
+          <li>MariaDB / MySQL</li>
+          <li>MongoDB</li>
+        </ul>
+      </div>
+
+      <div class="skill-group">
+        <h4>Scripts & Ferramentas</h4>
+        <ul class="skill-list">
+          <li>PowerShell / Bash</li>
+          <li>GitHub Actions</li>
+          <li>SonarQube</li>
+          <li>Git</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="languages-section">
+      <h3>Idiomas</h3>
+      <div class="skill-list" style="list-style: none;">
+        <li>Português: Nativo</li>
+        <li>Inglês: Fluente</li>
+      </div>
+    </div>
+
+    <div class="education-section">
+      <h3>Formação Acadêmica</h3>
+      
+      <div class="edu-item">
+        <h4>Universidade Estadual de Maringá (UEM)</h4>
+        <div class="degree">Doutorado em Ciência da Computação</div>
+        <p>Mineração de Processos e Cibersegurança<br>Jul 2024 - Atual</p>
+      </div>
+
+      <div class="edu-item">
+        <h4>Universidade Cruzeiro do Sul</h4>
+        <div class="degree">Pós-graduação em Computação Forense</div>
+        <p>EAD<br>Dez 2022 - 2023</p>
+      </div>
+      
+      <div class="edu-item">
+        <h4>Universidade Estadual de Londrina (UEL)</h4>
+        <div class="degree">Mestrado em Ciência da Computação</div>
+        <p>Geração Procedural de Conteúdo, Gamificação e Processamento de Imagem<br>Jul 2017 - 2019</p>
+      </div>
+      
+      <div class="edu-item">
+        <h4>FATEC Ourinhos</h4>
+        <div class="degree">Tecnólogo em Jogos Digitais</div>
+        <p>Algoritmos Pathfinding<br>Jul 2012 - 2016</p>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- CONTEÚDO PRINCIPAL (Direita) -->
+  <main class="main-content">
+    
+    <header class="header">
+      <h1>Yago Henrique Pereira</h1>
+      <h2>Engenheiro de Desenvolvimento de Software | Desenvolvedor .NET / DevOps</h2>
+    </header>
+
+    <section>
+      <h3 class="section-title">Resumo Profissional</h3>
+      <p class="about-text">
+        Desenvolvedor <strong>.NET</strong> com mais de 10 anos de experiência construindo <strong>APIs RESTful com C#/.NET e Node.js</strong>. Ao longo da carreira, adquiri prática com arquiteturas <strong>cliente/servidor</strong> e <strong>microsserviços</strong>, aplicando também padrões como como <strong>Arquitetura Hexagonal</strong> e <strong>Domain-Driven Design (DDD)</strong>. Atualmente atuo como Engenheiro de Desenvolvimento de Software focado na entrega de soluções escaláveis, automação de infraestrutura e alta disponibilidade, utilizando <strong>serviços AWS</strong> e <strong>pipelines CI/CD</strong>.
+      </p>
+    </section>
+
+    <section>
+      <h3 class="section-title">Experiência Profissional</h3>
+      
+      <!-- JOB 1 (Presente) -->
+      <div class="experience-item">
+        <div class="job-title">Engenheiro de Desenvolvimento de Software – Desenvolvedor .NET / DevOps</div>
+        <div class="job-meta">
+          <span class="company">CSG International</span>
+          <span class="date">Abr 2024 – Atual | Londrina/PR</span>
+        </div>
+        <ul class="job-desc">
+          <li>Desenvolve e mantém <strong>APIs RESTful em C# / .NET</strong>, integrando <strong>serviços AWS</strong> e utilizando <strong>RabbitMQ</strong> para gerenciamento de filas de processamento, contribuindo para alta disponibilidade e escalabilidade.</li>
+          <li>Fornece manutenção a um <strong>pipeline de ingestão de logs de grande fluxo</strong>, processando milhões de eventos diários utilizando armazenamento em nuvem AWS e o <strong>ElasticSearch</strong>.</li>
+          <li>Provisiona e mantém ambientes com deploys automatizados via <strong>Azure DevOps</strong>, <strong>Jenkins</strong> e <strong>RunDeck</strong>.</li>
+          <li>Administra servidores <strong>Windows Server</strong> e <strong>Linux</strong>, automatizando rotinas com scripts <strong>PowerShell</strong> e <strong>Bash</strong>.</li>
+          <li>Mantém <strong>pipelines de deployment CI/CD</strong>.</li>
+          <li>Desenvolve interfaces com <strong>TypeScript</strong>, integrando front-end à <strong>APIs .NET</strong> interna.</li>
+          <li>Atua com comunicação diária em inglês junto a equipes internacionais para alinhamento técnico e resolução de problemas.</li>
+        </ul>
+      </div>
+
+      <!-- JOB 2 (Passado) -->
+      <div class="experience-item">
+        <div class="job-title">Analista de Sistemas Sênior – Desenvolvedor .NET</div>
+        <div class="job-meta">
+          <span class="company">Instituto SENAI de Tecnologia - Sistema FIEP</span>
+          <span class="date">Ago 2022 – Jan 2024 | Londrina/PR</span>
+        </div>
+        <ul class="job-desc">
+          <li>Desenvolveu <strong>APIs e aplicações em C# / .NET</strong> e <strong>NodeJS</strong>, atuando na arquitetura de software e banco de dados com UML e MER.</li>
+          <li>Manutenção de ambientes <strong>Kubernetes</strong> com <strong>pipelines CI/CD</strong>, utilizando <strong>Docker</strong>.</li>
+          <li>Implementou automação de deploy com scripts <strong>Bash</strong> para provisionamento e manutenção de ambientes.</li>
+          <li>Elaborou requisitos e regras de negócio para soluções corporativas em <strong>.NET</strong>.</li>
+        </ul>
+      </div>
+
+      <!-- JOB 3 (Passado) -->
+      <div class="experience-item">
+        <div class="job-title">Analista de Sistemas Pleno – Desenvolvedor .NET</div>
+        <div class="job-meta">
+          <span class="company">Instituto SENAI de Tecnologia - Sistema FIEP</span>
+          <span class="date">Out 2019 – Ago 2022 | Londrina/PR</span>
+        </div>
+        <ul class="job-desc">
+          <li>Desenvolveu e manteve <strong>APIs em C# / .NET</strong> e <strong>NodeJS</strong>, aplicações Android e soluções de AR/VR.</li>
+          <li>Administrou bancos <strong>MariaDB</strong>, <strong>PostgreSQL</strong> e <strong>MongoDB</strong>, garantindo performance e integridade dos dados consumidos pelas <strong>APIs</strong>.</li>
+          <li>Implementou automação de deploy e provisionamento com scripts <strong>PowerShell</strong> e <strong>Bash</strong>.</li>
+        </ul>
+      </div>
+
+      <!-- JOB 4 (Passado) -->
+      <div class="experience-item">
+        <div class="job-title">Desenvolvedor Android</div>
+        <div class="job-meta">
+          <span class="company">TIMO GF Web and Mobile Solutions</span>
+          <span class="date">Out 2018 – Out 2019 | Londrina/PR</span>
+        </div>
+        <ul class="job-desc">
+          <li>Desenvolveu aplicações <strong>Android</strong> nativas com <strong>Java </strong>e <strong>Kotlin</strong>.</li>
+          <li>Desenvolveu <strong>APIs em Node.js</strong> e <strong>PHP</strong> para integração com aplicações móveis.</li>
+        </ul>
+      </div>
+
+      <!-- JOB 5 (Passado) -->
+      <div class="experience-item">
+        <div class="job-title">Desenvolvedor Web</div>
+        <div class="job-meta">
+          <span class="company">W3P Digital Agency</span>
+          <span class="date">Out 2012 – Mai 2013 | Santa Cruz do Rio Pardo/SP</span>
+        </div>
+        <ul class="job-desc">
+          <li>Desenvolvimento de websites com <strong>PHP</strong> e <strong>MySQL</strong>.</li>
+        </ul>
+      </div>
+
+      <!-- JOB 6 (Passado) -->
+      <div class="experience-item">
+        <div class="job-title">Desenvolvedor Web</div>
+        <div class="job-meta">
+          <span class="company">GV8 Sites e Sistemas</span>
+          <span class="date">Jun 2011 – Out 2012 | Santa Cruz do Rio Pardo/SP</span>
+        </div>
+        <ul class="job-desc">
+          <li>Desenvolvimento de websites, lojas virtuais e leilões online com <strong>PHP</strong> e <strong>MySQL</strong>.</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <section>
+      <h3 class="section-title">Certificações e Cursos</h3>
+      
+      <div class="cert-item">
+        <div class="project-header">
+          <span class="project-name">AWS Certified Cloud Practitioner</span>
+          <span class="date">2024</span>
+        </div>
+        <p class="project-desc">AWS Training</p>
+      </div>
+
+      <div class="cert-item">
+        <div class="project-header">
+          <span class="project-name">Special Topics in Artificial Intelligence and Pattern Recognition</span>
+          <span class="date">Jun – Jul 2021</span>
+        </div>
+        <p class="project-desc">Galhardi Computer Education</p>
+      </div>
+
+      <div class="cert-item">
+        <div class="project-header">
+          <span class="project-name">Predictive Analysis with Python</span>
+          <span class="date">Out 2020</span>
+        </div>
+        <p class="project-desc">Elaborata Informática</p>
+      </div>
+
+    </section>
+
+    <section>
+      <h3 class="section-title">Projetos em Destaque</h3>
+      
+      <div class="project-item">
+        <div class="project-header">
+          <span class="project-name">Portfolio API</span>
+          <a href="https://github.com/yagohp/portfolio-dotnet-api" target="_blank" class="project-link">github.com/yagohp/portfolio-dotnet-api</a>
+        </div>
+        <p class="project-desc">
+          <strong>Objetivo:</strong> Entregar o produto principal — uma API segura para gestão de usuários e autenticação, estruturada utilizando <strong>Arquitetura Hexagonal</strong> e <strong>Domain-Driven Design (DDD)</strong>.<br>
+          <strong>Funcionalidades:</strong> Registro, login, tokens de acesso/refresh, 2FA, proteção contra lockout, persistência no DynamoDB e execução em contêiner.
+        </p>
+        
+        <div class="pipeline-details">
+          <p><strong>GitHub Actions CI:</strong> Compila a solução, executa testes unitários com cobertura, integra com o SonarQube Cloud, publica um artefato versionado e um Release, e aciona o Jenkins via webhook.</p>
+          <p><strong>Jenkins:</strong> Recebe o webhook do GitHub Actions e executa os testes de integração da API contra o commit compilado.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</div>
+
+</body>
+</html>
